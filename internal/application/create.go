@@ -1,22 +1,20 @@
 package application
 
 import (
+	"devegoper-svc-golden/internal/domain/contracts"
+	"devegoper-svc-golden/internal/domain/models"
 	"errors"
 	"strings"
 	"time"
-	"devegoper-svc-golden/internal/domain/contracts"
-	"devegoper-svc-golden/internal/domain/models"
 )
 
 type CreateService struct {
 	repository contracts.Persistence
-	logger     contracts.Logger
 }
 
-func NewCreateService(repository contracts.Persistence, logger contracts.Logger) CreateService {
+func NewCreateService(repository contracts.Persistence) CreateService {
 	return CreateService{
 		repository: repository,
-		logger:     logger,
 	}
 }
 

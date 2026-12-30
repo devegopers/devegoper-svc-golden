@@ -10,31 +10,20 @@ import (
 	"syscall"
 	"time"
 
-	"go.opentelemetry.io/otel"
-	otelcodes "go.opentelemetry.io/otel/codes"
-	oteltrace "go.opentelemetry.io/otel/trace"
 	grpcgo "google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/contracts"
 	infrastructuregrpc "devegoper-svc-golden/internal/infrastructure/grpc"
 	"devegoper-svc-golden/internal/infrastructure/persistence"
-	"devegoper-svc-golden/internal/infrastructure/telemetry"
 )
-
-const serviceName = "devegoper-svc-golden"
 
 func main() {
 	serverAddress := os.Getenv("SERVER_ADDRESS")
 	if serverAddress == "" {
 		log.Fatal("SERVER_ADDRESS is required")
-	}
-
-	if os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT") == "" {
-		log.Fatal("OTEL_EXPORTER_OTLP_ENDPOINT is required")
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
@@ -49,38 +38,11 @@ func main() {
 		}
 	}()
 
-	logger, shutdownLogs := initializeLogger(ctx)
-	defer func() {
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if err := shutdownLogs(shutdownCtx); err != nil {
-			log.Printf("shutdown logs provider: %v", err)
-		}
-	}()
-
-	metrics, shutdownMetrics := initializeMetrics(ctx)
-	defer func() {
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if err := shutdownMetrics(shutdownCtx); err != nil {
-			logger.ErrorContext(shutdownCtx, "shutdown metrics failed", "error", err)
-		}
-	}()
-
-	tracer, shutdownTracer := initializeTracer(ctx)
-	defer func() {
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if err := shutdownTracer(shutdownCtx); err != nil {
-			logger.ErrorContext(shutdownCtx, "shutdown tracer failed", "error", err)
-		}
-	}()
-
-	createService := application.NewCreateService(repo, logger)
-	updateService := application.NewUpdateService(repo, logger)
-	deleteService := application.NewDeleteService(repo, logger)
-	getService := application.NewGetService(repo, logger)
-	listService := application.NewListService(repo, logger)
+	createService := application.NewCreateService(repo)
+	updateService := application.NewUpdateService(repo)
+	deleteService := application.NewDeleteService(repo)
+	getService := application.NewGetService(repo)
+	listService := application.NewListService(repo)
 
 	listener, err := net.Listen("tcp", serverAddress)
 	if err != nil {
@@ -88,10 +50,7 @@ func main() {
 	}
 
 	server := grpcgo.NewServer(
-		grpcgo.ChainUnaryInterceptor(
-			traceGRPC(tracer, logger),
-			recordGRPCMetrics(metrics),
-		),
+		grpcgo.ChainUnaryInterceptor(),
 	)
 	infrastructuregrpc.RegisterFaqServiceServer(server, infrastructuregrpc.NewServer(
 		createService,
@@ -104,7 +63,6 @@ func main() {
 	errCh := make(chan error, 1)
 	go func() {
 		log.Printf("grpc server listening on %s", serverAddress)
-		logger.InfoContext(ctx, "starting grpc server", "addr", serverAddress, "service", serviceName)
 		errCh <- server.Serve(listener)
 	}()
 
@@ -133,28 +91,6 @@ func main() {
 	}
 }
 
-type metadataCarrier metadata.MD
-
-func (mc metadataCarrier) Get(key string) string {
-	vals := metadata.MD(mc).Get(key)
-	if len(vals) == 0 {
-		return ""
-	}
-	return vals[0]
-}
-
-func (mc metadataCarrier) Set(key, val string) {
-	metadata.MD(mc).Set(key, val)
-}
-
-func (mc metadataCarrier) Keys() []string {
-	keys := make([]string, 0, len(mc))
-	for k := range mc {
-		keys = append(keys, k)
-	}
-	return keys
-}
-
 func isServerGRPCError(err error) bool {
 	if err == nil {
 		return false
@@ -173,96 +109,6 @@ func isServerGRPCError(err error) bool {
 	default:
 		return true
 	}
-}
-
-func classifyGRPCStatus(err error) string {
-	if err == nil || status.Code(err) == codes.OK {
-		return "ok"
-	}
-	if isServerGRPCError(err) {
-		return "error"
-	}
-	return "client_error"
-}
-
-func traceGRPC(tracer contracts.Tracer, logger contracts.Logger) grpcgo.UnaryServerInterceptor {
-	return func(
-		ctx context.Context,
-		req any,
-		info *grpcgo.UnaryServerInfo,
-		handler grpcgo.UnaryHandler,
-	) (any, error) {
-		if md, ok := metadata.FromIncomingContext(ctx); ok {
-			ctx = otel.GetTextMapPropagator().Extract(ctx, metadataCarrier(md.Copy()))
-		}
-
-		ctx, span := tracer.Start(ctx, info.FullMethod)
-		defer span.End()
-
-		spanContext := oteltrace.SpanContextFromContext(ctx)
-		if spanContext.IsValid() {
-			_ = grpcgo.SetHeader(ctx, metadata.Pairs("x-trace-id", spanContext.TraceID().String()))
-		}
-
-		resp, err := handler(ctx, req)
-		logger.InfoContext(ctx, "grpc request completed",
-			"method", info.FullMethod,
-			"status", status.Code(err).String(),
-		)
-
-		if isServerGRPCError(err) {
-			span.RecordError(err)
-			if spanContext.IsValid() {
-				oteltrace.SpanFromContext(ctx).SetStatus(otelcodes.Error, err.Error())
-			}
-		}
-
-		return resp, err
-	}
-}
-
-func recordGRPCMetrics(metrics contracts.Metrics) grpcgo.UnaryServerInterceptor {
-	return func(
-		ctx context.Context,
-		req any,
-		info *grpcgo.UnaryServerInfo,
-		handler grpcgo.UnaryHandler,
-	) (any, error) {
-		start := time.Now()
-		resp, err := handler(ctx, req)
-
-		statusLabel := classifyGRPCStatus(err)
-		durationMs := float64(time.Since(start)) / float64(time.Millisecond)
-		metrics.RecordRequest(ctx, "grpc", info.FullMethod, statusLabel, durationMs)
-		return resp, err
-	}
-}
-
-func initializeTracer(ctx context.Context) (*telemetry.Tracer, func(context.Context) error) {
-	tracer, err := telemetry.InitTracer(ctx, serviceName)
-	if err != nil {
-		log.Fatalf("init telemetry tracer: %v", err)
-	}
-
-	return tracer, tracer.Shutdown
-}
-
-func initializeMetrics(ctx context.Context) (contracts.Metrics, func(context.Context) error) {
-	metrics, err := telemetry.InitMetrics(ctx, serviceName)
-	if err != nil {
-		log.Fatalf("init telemetry metrics: %v", err)
-	}
-
-	return metrics, metrics.Shutdown
-}
-
-func initializeLogger(ctx context.Context) (contracts.Logger, func(context.Context) error) {
-	telemetryLogger, shutdownLogs, err := telemetry.InitLogger(ctx, serviceName)
-	if err != nil {
-		log.Fatalf("init telemetry logs: %v", err)
-	}
-
-	return telemetryLogger, shutdownLogs
 }
 
 func initializeRepository(ctx context.Context) (contracts.Persistence, func(context.Context) error) {

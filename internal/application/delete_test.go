@@ -1,19 +1,18 @@
 package application_test
 
 import (
-	"testing"
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/types"
 	"devegoper-svc-golden/internal/tests"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 var deleteRepository = tests.NewMockSpyRepository()
-var deleteLogger = tests.NewStubLogger()
 
 func TestDelete_ItShouldCreateAResourceOnValidValues(t *testing.T) {
-	sut := application.NewDeleteService(&deleteRepository, deleteLogger)
+	sut := application.NewDeleteService(&deleteRepository)
 	err := sut.Do(tests.ValidId)
 
 	assert.Nil(t, err)
@@ -21,7 +20,7 @@ func TestDelete_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 }
 
 func TestDelete_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
-	sut := application.NewDeleteService(&deleteRepository, deleteLogger)
+	sut := application.NewDeleteService(&deleteRepository)
 	err := sut.Do(tests.NotValidId)
 
 	assert.ErrorContains(t, err, types.ErrInvalidId.Error())

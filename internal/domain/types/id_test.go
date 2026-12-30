@@ -1,8 +1,8 @@
 package types_test
 
 import (
-	"testing"
 	"devegoper-svc-golden/internal/domain/types"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 )

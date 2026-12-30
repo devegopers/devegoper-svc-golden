@@ -1,8 +1,8 @@
 package types
 
 import (
-	"errors"
 	"devegoper-svc-golden/internal/domain/helpers"
+	"errors"
 )
 
 var ErrInvalidId error = errors.New("id must be an uuid v4 string")

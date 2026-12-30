@@ -1,8 +1,8 @@
 package models
 
 import (
-	"time"
 	"devegoper-svc-golden/internal/domain/types"
+	"time"
 )
 
 type Faq struct {

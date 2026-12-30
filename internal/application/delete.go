@@ -7,13 +7,11 @@ import (
 
 type DeleteService struct {
 	repository contracts.Persistence
-	logger     contracts.Logger
 }
 
-func NewDeleteService(repository contracts.Persistence, logger contracts.Logger) DeleteService {
+func NewDeleteService(repository contracts.Persistence) DeleteService {
 	return DeleteService{
 		repository: repository,
-		logger:     logger,
 	}
 }
 

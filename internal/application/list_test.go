@@ -1,19 +1,18 @@
 package application_test
 
 import (
-	"testing"
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/models"
 	"devegoper-svc-golden/internal/tests"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 var listRepository = tests.NewMockSpyRepository()
-var listLogger = tests.NewStubLogger()
 
 func TestList_ItShouldCreateAResources(t *testing.T) {
-	sut := application.NewListService(&listRepository, listLogger)
+	sut := application.NewListService(&listRepository)
 	model, err := sut.Do()
 
 	assert.Nil(t, err)

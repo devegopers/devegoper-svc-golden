@@ -1,9 +1,9 @@
 package models_test
 
 import (
+	"devegoper-svc-golden/internal/domain/models"
 	"testing"
 	"time"
-	"devegoper-svc-golden/internal/domain/models"
 
 	"github.com/stretchr/testify/assert"
 )

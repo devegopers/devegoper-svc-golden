@@ -1,19 +1,18 @@
 package application_test
 
 import (
-	"testing"
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/types"
 	"devegoper-svc-golden/internal/tests"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 var updateRepository = tests.NewMockSpyRepository()
-var updateLogger = tests.NewStubLogger()
 
 func TestUpdate_ItShouldUpdateAResourceOnValidValues(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.Nil(t, err)
@@ -21,7 +20,7 @@ func TestUpdate_ItShouldUpdateAResourceOnValidValues(t *testing.T) {
 }
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.NotValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidId.Error())
@@ -29,7 +28,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
 }
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.ValidId, tests.NotValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidSlug.Error())
@@ -37,7 +36,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
 }
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidDescription.Error())
@@ -45,7 +44,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
 }
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())
@@ -53,7 +52,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 }
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidValues(t *testing.T) {
-	sut := application.NewUpdateService(&updateRepository, updateLogger)
+	sut := application.NewUpdateService(&updateRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())

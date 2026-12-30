@@ -1,21 +1,19 @@
 package application
 
 import (
-	"errors"
-	"strings"
 	"devegoper-svc-golden/internal/domain/contracts"
 	"devegoper-svc-golden/internal/domain/types"
+	"errors"
+	"strings"
 )
 
 type UpdateService struct {
 	repository contracts.Persistence
-	logger     contracts.Logger
 }
 
-func NewUpdateService(repository contracts.Persistence, logger contracts.Logger) UpdateService {
+func NewUpdateService(repository contracts.Persistence) UpdateService {
 	return UpdateService{
 		repository: repository,
-		logger:     logger,
 	}
 }
 

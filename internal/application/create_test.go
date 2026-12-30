@@ -1,20 +1,19 @@
 package application_test
 
 import (
-	"testing"
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/types"
 	"devegoper-svc-golden/internal/tests"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 var createRepository = tests.NewMockSpyRepository()
-var createLogger = tests.NewStubLogger()
 
 func TestCreate_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.Nil(t, err)
@@ -22,7 +21,7 @@ func TestCreate_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.NotValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidId.Error())
@@ -30,7 +29,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.NotValidSlug, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidSlug.Error())
@@ -38,7 +37,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidDescription.Error())
@@ -46,7 +45,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())
@@ -54,7 +53,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidValues(t *testing.T) {
-	sut := application.NewCreateService(&createRepository, createLogger)
+	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())
