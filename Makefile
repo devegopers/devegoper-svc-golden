@@ -1,6 +1,6 @@
 test:
-	DATABASE_DSN=mongodb://devegoper_svc_golden:devegoper_svc_golden@192.168.1.200:30017/devegoper_svc_golden?authSource=devegoper_svc_golden \
-	DATABASE_NAME=devegoper_svc_golden \
+	DATABASE_DSN=mongodb://devegopers_svc_golden:devegopers_svc_golden@192.168.1.100:30017/devegopers_svc_golden?authSource=devegopers_svc_golden \
+	DATABASE_NAME=devegopers_svc_golden \
 	DATABASE_COLLECTION=faqs \
 	go test -v --count=1 ./...
 
@@ -14,16 +14,16 @@ proto:
 	internal/infrastructure/proto/model.proto
 
 start-http:
-	DATABASE_DSN=mongodb://devegoper_svc_golden:devegoper_svc_golden@192.168.1.200:30017/devegoper_svc_golden?authSource=devegoper_svc_golden \
-	DATABASE_NAME=devegoper_svc_golden \
+	DATABASE_DSN=mongodb://devegopers_svc_golden:devegopers_svc_golden@192.168.1.100:30017/devegopers_svc_golden?authSource=devegopers_svc_golden \
+	DATABASE_NAME=devegopers_svc_golden \
 	DATABASE_COLLECTION=faqs \
 	SERVER_ADDRESS=:3000 \
 	OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4317 \
 	go run cmd/http/main.go
 
 start-grpc:
-	DATABASE_DSN=mongodb://devegoper_svc_golden:devegoper_svc_golden@192.168.1.200:30017/devegoper_svc_golden?authSource=devegoper_svc_golden \
-	DATABASE_NAME=devegoper_svc_golden \
+	DATABASE_DSN=mongodb://devegopers_svc_golden:devegopers_svc_golden@192.168.1.100:30017/devegopers_svc_golden?authSource=devegopers_svc_golden \
+	DATABASE_NAME=devegopers_svc_golden \
 	DATABASE_COLLECTION=faqs \
 	SERVER_ADDRESS=:3000  \
 	OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4317 \
