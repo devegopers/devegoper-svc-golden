@@ -8,22 +8,22 @@ jobs:
   appsec:
     runs-on: ubuntu-latest
     env:
-      DATABASE_DSN: mongodb://devegoper_svc_golden:devegoper_svc_golden@localhost:27017/devegoper_svc_golden?authSource=admin
-      MONGODB_URI: mongodb://devegoper_svc_golden:devegoper_svc_golden@localhost:27017/devegoper_svc_golden?authSource=admin
-      DATABASE_NAME: devegoper_svc_golden
+      DATABASE_DSN: mongodb://devegopers_svc_golden:devegopers_svc_golden@localhost:27017/devegopers_svc_golden?authSource=admin
+      MONGODB_URI: mongodb://devegopers_svc_golden:devegopers_svc_golden@localhost:27017/devegopers_svc_golden?authSource=admin
+      DATABASE_NAME: devegopers_svc_golden
       DATABASE_COLLECTION: faqs
 
     services:
       mongo:
         image: mongo:8
         env:
-          MONGO_INITDB_ROOT_USERNAME: devegoper_svc_golden
-          MONGO_INITDB_ROOT_PASSWORD: devegoper_svc_golden
-          MONGO_INITDB_DATABASE: devegoper_svc_golden
+          MONGO_INITDB_ROOT_USERNAME: devegopers_svc_golden
+          MONGO_INITDB_ROOT_PASSWORD: devegopers_svc_golden
+          MONGO_INITDB_DATABASE: devegopers_svc_golden
         ports:
           - 27017:27017
         options: >-
-          --health-cmd "mongosh --quiet -u devegoper_svc_golden -p devegoper_svc_golden --authenticationDatabase admin --eval 'db.adminCommand(\"ping\")'"
+          --health-cmd "mongosh --quiet -u devegopers_svc_golden -p devegopers_svc_golden --authenticationDatabase admin --eval 'db.adminCommand(\"ping\")'"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
