@@ -11,8 +11,6 @@ import (
 	"time"
 
 	grpcgo "google.golang.org/grpc"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 
 	"devegoper-svc-golden/internal/application"
 	"devegoper-svc-golden/internal/domain/contracts"
@@ -88,26 +86,6 @@ func main() {
 		if err != nil && !errors.Is(err, grpcgo.ErrServerStopped) {
 			log.Fatalf("grpc server error: %v", err)
 		}
-	}
-}
-
-func isServerGRPCError(err error) bool {
-	if err == nil {
-		return false
-	}
-	switch status.Code(err) {
-	case codes.OK,
-		codes.InvalidArgument,
-		codes.NotFound,
-		codes.AlreadyExists,
-		codes.PermissionDenied,
-		codes.Unauthenticated,
-		codes.FailedPrecondition,
-		codes.OutOfRange,
-		codes.Canceled:
-		return false
-	default:
-		return true
 	}
 }
 

@@ -23,10 +23,6 @@ func main() {
 		log.Fatal("SERVER_ADDRESS is required")
 	}
 
-	if os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT") == "" {
-		log.Fatal("OTEL_EXPORTER_OTLP_ENDPOINT is required")
-	}
-
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
