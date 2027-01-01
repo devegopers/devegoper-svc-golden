@@ -39,3 +39,6 @@ local-forward-grafana:
 	kubectl -n observability port-forward svc/grafana 3001:3000
 local-forward-prometheus:
 	kubectl -n observability port-forward svc/prometheus 9090:9090
+
+git-hooks:
+	cp etc/pre-commit .git/hooks/pre-commit && chmod u+x .git/hooks/pre-commit
