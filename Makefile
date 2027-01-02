@@ -40,10 +40,10 @@ local-forward-grafana:
 local-forward-prometheus:
 	kubectl -n observability port-forward svc/prometheus 9090:9090
 
-git-hooks:
+support-git-hooks:
 	cp etc/pre-commit .git/hooks/pre-commit && chmod u+x .git/hooks/pre-commit
 
-clone:
+tools-clone:
 	@if [ -z "$(SERVICE_NAME)" ] || [ -z "$(MODEL_SINGULAR)" ] || [ -z "$(MODEL_PLURAL)" ]; then \
 		echo "Error: faltan parámetros obligatorios." >&2; \
 		echo "Uso: make clone SERVICE_NAME=<nombre> MODEL_SINGULAR=<singular> MODEL_PLURAL=<plural>" >&2; \
