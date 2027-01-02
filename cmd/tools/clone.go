@@ -141,13 +141,19 @@ func cloneRepository(source, destination, service, singular, plural string) erro
 
 	singularTitle := upperFirst(singular)
 	pluralTitle := upperFirst(plural)
+	serviceSnake := strings.ReplaceAll(service, "-", "_")
+	serviceDotted := strings.ReplaceAll(service, "-", ".")
 	replacements := []replacement{
 		{old: "Faqs", new: pluralTitle},
 		{old: "Faq", new: singularTitle},
 		{old: "faqs", new: strings.ToLower(plural)},
 		{old: "faq", new: strings.ToLower(singular)},
+		{old: "devegopers-svc-golden", new: service},
+		{old: "devegopers_svc_golden", new: serviceSnake},
+		{old: "devegopers.svc.golden", new: serviceDotted},
 		{old: "devegoper-svc-golden", new: service},
-		{old: "devegoper_svc_golden", new: strings.ReplaceAll(service, "-", "_")},
+		{old: "devegoper_svc_golden", new: serviceSnake},
+		{old: "devegoper.svc.golden", new: serviceDotted},
 	}
 
 	// #nosec G703 -- source is validated above and every walked path is constrained to that root.
