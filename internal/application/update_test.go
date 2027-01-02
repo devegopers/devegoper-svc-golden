@@ -13,7 +13,7 @@ var updateRepository = tests.NewMockSpyRepository()
 
 func TestUpdate_ItShouldUpdateAResourceOnValidValues(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
+	err := sut.Do(tests.ValidId, tests.ValidName, tests.ValidDescription, tests.ValidTags)
 
 	assert.Nil(t, err)
 	assert.True(t, updateRepository.UpdateHaveBeenCalled())
@@ -21,15 +21,15 @@ func TestUpdate_ItShouldUpdateAResourceOnValidValues(t *testing.T) {
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.NotValidId, tests.ValidSlug, tests.ValidDescription, tests.ValidTags)
+	err := sut.Do(tests.NotValidId, tests.ValidName, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidId.Error())
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
 }
 
-func TestUpdate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
+func TestUpdate_ItShouldResultAnErrorOnInvalidName(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.ValidId, tests.NotValidSlug, tests.ValidDescription, tests.ValidTags)
+	err := sut.Do(tests.ValidId, tests.NotValidName, tests.ValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidName.Error())
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
@@ -37,7 +37,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.ValidTags)
+	err := sut.Do(tests.ValidId, tests.ValidName, tests.NotValidDescription, tests.ValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidDescription.Error())
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
@@ -45,7 +45,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidDescription(t *testing.T) {
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.ValidDescription, tests.NotValidTags)
+	err := sut.Do(tests.ValidId, tests.ValidName, tests.ValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
@@ -53,7 +53,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 
 func TestUpdate_ItShouldResultAnErrorOnInvalidValues(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository)
-	err := sut.Do(tests.ValidId, tests.ValidSlug, tests.NotValidDescription, tests.NotValidTags)
+	err := sut.Do(tests.ValidId, tests.ValidName, tests.NotValidDescription, tests.NotValidTags)
 
 	assert.ErrorContains(t, err, types.ErrInvalidTags.Error())
 	assert.ErrorContains(t, err, types.ErrInvalidDescription.Error())

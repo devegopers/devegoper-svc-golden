@@ -94,7 +94,7 @@ func (p *MongoRepository) Close(ctx context.Context) error {
 
 type faqDocument struct {
 	ID          string    `bson:"_id"`
-	Slug        string    `bson:"slug"`
+	Name        string    `bson:"name"`
 	Description string    `bson:"description"`
 	Tags        string    `bson:"tags"`
 	CreatedAt   time.Time `bson:"created_at"`
@@ -104,7 +104,7 @@ type faqDocument struct {
 func toDocument(m models.Faq) faqDocument {
 	return faqDocument{
 		ID:          m.Id,
-		Slug:        m.Name,
+		Name:        m.Name,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,
@@ -115,7 +115,7 @@ func toDocument(m models.Faq) faqDocument {
 func toModel(doc faqDocument) models.Faq {
 	return models.Faq{
 		Id:          doc.ID,
-		Name:        doc.Slug,
+		Name:        doc.Name,
 		Description: doc.Description,
 		Tags:        doc.Tags,
 		CreatedAt:   doc.CreatedAt,
@@ -141,7 +141,7 @@ func (p *MongoRepository) Update(model models.Faq) error {
 	filter := bson.M{"_id": model.Id}
 	update := bson.M{
 		"$set": bson.M{
-			"slug":        model.Name,
+			"name":        model.Name,
 			"description": model.Description,
 			"tags":        model.Tags,
 			"updated_at":  model.UpdatedAt,

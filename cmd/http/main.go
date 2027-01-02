@@ -123,7 +123,7 @@ func initializeRepository(ctx context.Context) (contracts.Persistence, func(cont
 
 type faqPayload struct {
 	Id          string    `json:"id,omitempty"`
-	Slug        string    `json:"slug"`
+	Name        string    `json:"name"`
 	Description string    `json:"description"`
 	Tags        string    `json:"tags"`
 	CreatedAt   time.Time `json:"created_at,omitempty"`
@@ -133,7 +133,7 @@ type faqPayload struct {
 func fromModel(m models.Faq) faqPayload {
 	return faqPayload{
 		Id:          m.Id,
-		Slug:        m.Name,
+		Name:        m.Name,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,
@@ -163,7 +163,7 @@ func handleCreate(svc application.CreateService) http.HandlerFunc {
 			return
 		}
 
-		if err := svc.Do(req.Id, req.Slug, req.Description, req.Tags); err != nil {
+		if err := svc.Do(req.Id, req.Name, req.Description, req.Tags); err != nil {
 			writeErr(w, err)
 			return
 		}
@@ -216,7 +216,7 @@ func handleUpdate(updateSvc application.UpdateService, getSvc application.GetSer
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid json body"})
 			return
 		}
-		if err := updateSvc.Do(id, req.Slug, req.Description, req.Tags); err != nil {
+		if err := updateSvc.Do(id, req.Name, req.Description, req.Tags); err != nil {
 			writeErr(w, err)
 			return
 		}

@@ -22,7 +22,7 @@ func NewFaq(id, name, description, tags string, createdAt, updatedAt time.Time) 
 		errs = append(errs, err)
 	}
 
-	validSlug, err := types.NewName(name)
+	validName, err := types.NewName(name)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -43,7 +43,7 @@ func NewFaq(id, name, description, tags string, createdAt, updatedAt time.Time) 
 
 	return Faq{
 		Id:          validId.Value(),
-		Name:        validSlug.Value(),
+		Name:        validName.Value(),
 		Description: validDescription.Value(),
 		Tags:        validTags.Value(),
 		CreatedAt:   createdAt,

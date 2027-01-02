@@ -17,7 +17,7 @@ func NewUpdateService(repository contracts.Persistence) UpdateService {
 	}
 }
 
-func (s UpdateService) Do(id, slug, description, tags string) error {
+func (s UpdateService) Do(id, name, description, tags string) error {
 	validId, err := types.NewIdFromString(id)
 	if err != nil {
 		return err
@@ -29,7 +29,7 @@ func (s UpdateService) Do(id, slug, description, tags string) error {
 
 	var errs []error = []error{}
 
-	validSlug, err := types.NewName(slug)
+	validName, err := types.NewName(name)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -54,7 +54,7 @@ func (s UpdateService) Do(id, slug, description, tags string) error {
 	}
 
 	model.Description = validDescription.Value()
-	model.Name = validSlug.Value()
+	model.Name = validName.Value()
 	model.Tags = validTags.Value()
 
 	err = s.repository.Update(model)

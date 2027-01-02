@@ -110,7 +110,7 @@ func TestPersistenceCRUD(t *testing.T) {
 	updatedAt := now.Add(time.Second)
 	updatedFaq, errs := models.NewFaq(
 		rawID,
-		tests.ValidSlug+"-updated",
+		tests.ValidName+"-updated",
 		tests.ValidDescription+" updated",
 		tests.ValidTags,
 		now,

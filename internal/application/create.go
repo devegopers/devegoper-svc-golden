@@ -18,8 +18,8 @@ func NewCreateService(repository contracts.Persistence) CreateService {
 	}
 }
 
-func (s CreateService) Do(id, slug, description, tags string) error {
-	model, errs := models.NewFaq(id, slug, description, tags, time.Now(), time.Now())
+func (s CreateService) Do(id, name, description, tags string) error {
+	model, errs := models.NewFaq(id, name, description, tags, time.Now(), time.Now())
 	if len(errs) > 0 {
 		var errStrings []string
 		for _, err := range errs {
