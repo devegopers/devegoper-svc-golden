@@ -54,6 +54,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:              serverAddress,
+		Handler:           mux,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
@@ -132,7 +133,7 @@ type faqPayload struct {
 func fromModel(m models.Faq) faqPayload {
 	return faqPayload{
 		Id:          m.Id,
-		Slug:        m.Slug,
+		Slug:        m.Name,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,

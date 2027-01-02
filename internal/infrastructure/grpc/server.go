@@ -40,7 +40,7 @@ func NewServer(
 }
 
 func (s *Server) Create(ctx context.Context, req *CreateFaqRequest) (*CreateFaqResponse, error) {
-	if err := s.createService.Do(req.GetId(), req.GetSlug(), req.GetDescription(), req.GetTags()); err != nil {
+	if err := s.createService.Do(req.GetId(), req.GetName(), req.GetDescription(), req.GetTags()); err != nil {
 		return nil, grpcError(err)
 	}
 
@@ -52,7 +52,7 @@ func (s *Server) Create(ctx context.Context, req *CreateFaqRequest) (*CreateFaqR
 }
 
 func (s *Server) Update(ctx context.Context, req *UpdateFaqRequest) (*UpdateFaqResponse, error) {
-	if err := s.updateService.Do(req.GetId(), req.GetSlug(), req.GetDescription(), req.GetTags()); err != nil {
+	if err := s.updateService.Do(req.GetId(), req.GetName(), req.GetDescription(), req.GetTags()); err != nil {
 		return nil, grpcError(err)
 	}
 
@@ -94,7 +94,7 @@ func (s *Server) List(ctx context.Context, req *ListFaqsRequest) (*ListFaqsRespo
 func faqToProto(model models.Faq) *Faq {
 	return &Faq{
 		Id:          model.Id,
-		Slug:        model.Slug,
+		Name:        model.Name,
 		Description: model.Description,
 		Tags:        model.Tags,
 		CreatedAt:   timestamppb.New(model.CreatedAt),

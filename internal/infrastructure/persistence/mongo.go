@@ -104,7 +104,7 @@ type faqDocument struct {
 func toDocument(m models.Faq) faqDocument {
 	return faqDocument{
 		ID:          m.Id,
-		Slug:        m.Slug,
+		Slug:        m.Name,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,
@@ -115,7 +115,7 @@ func toDocument(m models.Faq) faqDocument {
 func toModel(doc faqDocument) models.Faq {
 	return models.Faq{
 		Id:          doc.ID,
-		Slug:        doc.Slug,
+		Name:        doc.Slug,
 		Description: doc.Description,
 		Tags:        doc.Tags,
 		CreatedAt:   doc.CreatedAt,
@@ -141,7 +141,7 @@ func (p *MongoRepository) Update(model models.Faq) error {
 	filter := bson.M{"_id": model.Id}
 	update := bson.M{
 		"$set": bson.M{
-			"slug":        model.Slug,
+			"slug":        model.Name,
 			"description": model.Description,
 			"tags":        model.Tags,
 			"updated_at":  model.UpdatedAt,

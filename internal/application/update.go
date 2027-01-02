@@ -29,7 +29,7 @@ func (s UpdateService) Do(id, slug, description, tags string) error {
 
 	var errs []error = []error{}
 
-	validSlug, err := types.NewSlug(slug)
+	validSlug, err := types.NewName(slug)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -54,7 +54,7 @@ func (s UpdateService) Do(id, slug, description, tags string) error {
 	}
 
 	model.Description = validDescription.Value()
-	model.Slug = validSlug.Value()
+	model.Name = validSlug.Value()
 	model.Tags = validTags.Value()
 
 	err = s.repository.Update(model)

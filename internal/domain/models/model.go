@@ -7,14 +7,14 @@ import (
 
 type Faq struct {
 	Id          string
-	Slug        string
+	Name        string
 	Description string
 	Tags        string
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 }
 
-func NewFaq(id, slug, description, tags string, createdAt, updatedAt time.Time) (Faq, []error) {
+func NewFaq(id, name, description, tags string, createdAt, updatedAt time.Time) (Faq, []error) {
 	var errs []error = []error{}
 
 	validId, err := types.NewIdFromString(id)
@@ -22,7 +22,7 @@ func NewFaq(id, slug, description, tags string, createdAt, updatedAt time.Time) 
 		errs = append(errs, err)
 	}
 
-	validSlug, err := types.NewSlug(slug)
+	validSlug, err := types.NewName(name)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -43,7 +43,7 @@ func NewFaq(id, slug, description, tags string, createdAt, updatedAt time.Time) 
 
 	return Faq{
 		Id:          validId.Value(),
-		Slug:        validSlug.Value(),
+		Name:        validSlug.Value(),
 		Description: validDescription.Value(),
 		Tags:        validTags.Value(),
 		CreatedAt:   createdAt,

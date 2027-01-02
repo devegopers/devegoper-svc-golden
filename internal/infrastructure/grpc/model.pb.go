@@ -25,7 +25,7 @@ const (
 type Faq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -71,9 +71,9 @@ func (x *Faq) GetId() string {
 	return ""
 }
 
-func (x *Faq) GetSlug() string {
+func (x *Faq) GetName() string {
 	if x != nil {
-		return x.Slug
+		return x.Name
 	}
 	return ""
 }
@@ -109,7 +109,7 @@ func (x *Faq) GetUpdatedAt() *timestamppb.Timestamp {
 type CreateFaqRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -153,9 +153,9 @@ func (x *CreateFaqRequest) GetId() string {
 	return ""
 }
 
-func (x *CreateFaqRequest) GetSlug() string {
+func (x *CreateFaqRequest) GetName() string {
 	if x != nil {
-		return x.Slug
+		return x.Name
 	}
 	return ""
 }
@@ -221,7 +221,7 @@ func (x *CreateFaqResponse) GetFaq() *Faq {
 type UpdateFaqRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -265,9 +265,9 @@ func (x *UpdateFaqRequest) GetId() string {
 	return ""
 }
 
-func (x *UpdateFaqRequest) GetSlug() string {
+func (x *UpdateFaqRequest) GetName() string {
 	if x != nil {
-		return x.Slug
+		return x.Name
 	}
 	return ""
 }
@@ -593,7 +593,7 @@ const file_model_proto_rawDesc = "" +
 	"\vmodel.proto\x12\x17devegoper.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd5\x01\n" +
 	"\x03Faq\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\x129\n" +
 	"\n" +
@@ -602,14 +602,14 @@ const file_model_proto_rawDesc = "" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"l\n" +
 	"\x10CreateFaqRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
 	"\x11CreateFaqResponse\x12.\n" +
 	"\x03faq\x18\x01 \x01(\v2\x1c.devegoper.svc.golden.v1.FaqR\x03faq\"l\n" +
 	"\x10UpdateFaqRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
 	"\x11UpdateFaqResponse\x12.\n" +

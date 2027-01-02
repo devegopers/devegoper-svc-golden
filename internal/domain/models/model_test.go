@@ -21,7 +21,7 @@ func TestModel_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 	assert.IsType(t, models.Faq{}, sut)
 	assert.Equal(t, id, sut.Id)
 	assert.Equal(t, description, sut.Description)
-	assert.Equal(t, slug, sut.Slug)
+	assert.Equal(t, slug, sut.Name)
 	assert.Equal(t, tags, sut.Tags)
 	assert.Equal(t, currentTime, sut.CreatedAt)
 	assert.Equal(t, currentTime, sut.UpdatedAt)

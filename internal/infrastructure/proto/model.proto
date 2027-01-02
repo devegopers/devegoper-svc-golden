@@ -8,7 +8,7 @@ option go_package = "devegoper-svc-golden/internal/infrastructure/grpc/pb;pb";
 
 message Faq {
   string id = 1;
-  string slug = 2;
+  string name = 2;
   string description = 3;
   string tags = 4;
   google.protobuf.Timestamp created_at = 5;
@@ -17,7 +17,7 @@ message Faq {
 
 message CreateFaqRequest {
   string id = 1;
-  string slug = 2;
+  string name = 2;
   string description = 3;
   string tags = 4;
 }
@@ -28,7 +28,7 @@ message CreateFaqResponse {
 
 message UpdateFaqRequest {
   string id = 1;
-  string slug = 2;
+  string name = 2;
   string description = 3;
   string tags = 4;
 }

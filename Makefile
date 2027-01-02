@@ -42,3 +42,11 @@ local-forward-prometheus:
 
 git-hooks:
 	cp etc/pre-commit .git/hooks/pre-commit && chmod u+x .git/hooks/pre-commit
+
+clone:
+	@if [ -z "$(SERVICE_NAME)" ] || [ -z "$(MODEL_SINGULAR)" ] || [ -z "$(MODEL_PLURAL)" ]; then \
+		echo "Error: faltan parámetros obligatorios." >&2; \
+		echo "Uso: make clone SERVICE_NAME=<nombre> MODEL_SINGULAR=<singular> MODEL_PLURAL=<plural>" >&2; \
+		exit 1; \
+	fi
+	go run cmd/tools/clone.go "$(SERVICE_NAME)" "$(MODEL_SINGULAR)" "$(MODEL_PLURAL)" 

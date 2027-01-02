@@ -32,7 +32,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
 	sut := application.NewCreateService(&createRepository)
 	err := sut.Do(tests.ValidId, tests.NotValidSlug, tests.ValidDescription, tests.ValidTags)
 
-	assert.ErrorContains(t, err, types.ErrInvalidSlug.Error())
+	assert.ErrorContains(t, err, types.ErrInvalidName.Error())
 	assert.False(t, createRepository.CreateHaveBeenCalled())
 }
 

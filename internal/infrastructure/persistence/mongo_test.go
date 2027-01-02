@@ -86,7 +86,7 @@ func TestPersistenceCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Get failed: %v", err)
 	}
-	if got.Id != faq.Id || got.Slug != faq.Slug || got.Description != faq.Description || got.Tags != faq.Tags {
+	if got.Id != faq.Id || got.Name != faq.Name || got.Description != faq.Description || got.Tags != faq.Tags {
 		t.Fatalf("unexpected Get result: got %+v, want %+v", got, faq)
 	}
 

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode"
 )
 
 const usage = `usage: clone <service-name> <model-singular> <model-plural> [options]
@@ -138,9 +139,11 @@ func cloneRepository(source, destination, service, singular, plural string) erro
 		return fmt.Errorf("inspect destination: %w", err)
 	}
 
+	singularTitle := upperFirst(singular)
+	pluralTitle := upperFirst(plural)
 	replacements := []replacement{
-		{old: "Faqs", new: plural},
-		{old: "Faq", new: singular},
+		{old: "Faqs", new: pluralTitle},
+		{old: "Faq", new: singularTitle},
 		{old: "faqs", new: strings.ToLower(plural)},
 		{old: "faq", new: strings.ToLower(singular)},
 		{old: "devegoper-svc-golden", new: service},
@@ -198,6 +201,15 @@ func cloneRepository(source, destination, service, singular, plural string) erro
 type replacement struct {
 	old string
 	new string
+}
+
+func upperFirst(value string) string {
+	if value == "" {
+		return value
+	}
+	runes := []rune(value)
+	runes[0] = unicode.ToUpper(runes[0])
+	return string(runes)
 }
 
 func replaceTokens(value string, replacements []replacement) string {
